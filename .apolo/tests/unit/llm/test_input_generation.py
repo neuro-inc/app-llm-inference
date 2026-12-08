@@ -90,7 +90,8 @@ async def test_values_llm_generation_cpu(setup_clients, mock_get_preset_cpu):
         ],
         "annotations": {
             "traefik.ingress.kubernetes.io/router.middlewares": (
-                "platform-platform-control-plane-ingress-auth@kubernetescrd"
+                "platform-platform-control-plane-ingress-auth@kubernetescrd,"
+                "platform-platform-control-plane-token-filter@kubernetescrd"
             )
         },
     }
@@ -282,7 +283,8 @@ async def test_values_llm_generation_gpu(setup_clients, mock_get_preset_gpu):
             ],
             "annotations": {
                 "traefik.ingress.kubernetes.io/router.middlewares": (
-                    "platform-platform-control-plane-ingress-auth@kubernetescrd"
+                    "platform-platform-control-plane-ingress-auth@kubernetescrd,"
+                    "platform-platform-control-plane-token-filter@kubernetescrd"
                 )
             },
         },
@@ -361,7 +363,8 @@ async def test_values_llm_generation_cpu_apolo_secret(
         ],
         "annotations": {
             "traefik.ingress.kubernetes.io/router.middlewares": (
-                "platform-platform-control-plane-ingress-auth@kubernetescrd"
+                "platform-platform-control-plane-ingress-auth@kubernetescrd,"
+                "platform-platform-control-plane-token-filter@kubernetescrd"
             )
         },
     }
@@ -603,7 +606,8 @@ async def test_values_llm_generation__storage_integrated(
             "grpc": {"enabled": False},
             "annotations": {
                 "traefik.ingress.kubernetes.io/router.middlewares": (
-                    "platform-platform-control-plane-ingress-auth@kubernetescrd"
+                    "platform-platform-control-plane-ingress-auth@kubernetescrd,"
+                    "platform-platform-control-plane-token-filter@kubernetescrd"
                 )
             },
             "className": "traefik",
@@ -1007,7 +1011,7 @@ async def test_values_llm_generation_with_hf_model_cache_token(
                 }
             ],
             "annotations": {
-                "traefik.ingress.kubernetes.io/router.middlewares": "platform-platform-control-plane-ingress-auth@kubernetescrd"  # noqa: E501
+                "traefik.ingress.kubernetes.io/router.middlewares": "platform-platform-control-plane-ingress-auth@kubernetescrd,platform-platform-control-plane-token-filter@kubernetescrd"  # noqa: E501
             },
             "grpc": {"enabled": False},
         },
