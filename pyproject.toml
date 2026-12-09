@@ -23,7 +23,7 @@ pyyaml = "^6.0.4"
 yarl = "^1.25.1"
 apolo-app-types = {version = "26.12.0", extras = ["fixtures"]}
 dirty-equals = "^0.11"
-httpx = "^0.28.1"
+httpx = "^0.29.0"
 aiodns = "^4.0.4"
 pycares = "^5.2.1"
 
